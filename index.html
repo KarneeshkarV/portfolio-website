@@ -1,757 +1,409 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Karneeshkar V &mdash; Software Engineer | AI, Fintech, Embedded</title>
+    <title>Karneeshkar V - Software Engineer | AI Systems, Fintech, Embedded</title>
+    <meta
+      name="description"
+      content="Quant at PhillipCapital in Mumbai. Previously first engineering hire and Tech Lead at 2Cents Capital. Trading systems, AI inference, mobile apps and embedded."
+    />
+    <meta name="theme-color" content="#0f0e0c" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap"
     />
-    <link rel="stylesheet" href="styles.css" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css"
-    />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.11/typed.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.1/jquery.waypoints.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
   </head>
   <body>
-    <div class="ball"></div>
-    <div class="vim-help">
-      <div class="vim-help-header">
-        <span>~/motions</span>
-        <button class="vim-help-toggle"><i class="fas fa-times"></i></button>
-      </div>
-      <div class="vim-help-content">
-        <ul>
-          <li><kbd>j</kbd> &mdash; scroll down</li>
-          <li><kbd>k</kbd> &mdash; scroll up</li>
-          <li><kbd>gg</kbd> &mdash; go to top</li>
-          <li><kbd>G</kbd> &mdash; go to bottom</li>
-          <li><kbd>:q</kbd> &mdash; exit</li>
-          <li><kbd>?</kbd> &mdash; toggle help</li>
-        </ul>
-      </div>
-    </div>
+    <a class="skip" href="#main">Skip to content</a>
 
-    <nav class="navbar">
-      <div class="max-width">
-        <ul class="menu">
-          <li><a href="#home" class="menu-btn">Home</a></li>
-          <li><a href="#projects" class="menu-btn">Projects</a></li>
-          <li><a href="#experience" class="menu-btn">Experience</a></li>
-          <li><a href="#heartfelt-design" class="menu-btn">Expertise</a></li>
-          <li><a href="#tech-skills" class="menu-btn">Skills</a></li>
-          <li><a href="#about" class="menu-btn">About</a></li>
-          <li><a href="#contact" class="menu-btn">Contact</a></li>
-        </ul>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a href="#top" class="brand" aria-label="Karneeshkar V, back to top">
+          <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10.5" />
+            <circle cx="12" cy="12" r="6.5" />
+            <circle cx="12" cy="12" r="2.4" class="dot" />
+          </svg>
+          <span>Karneeshkar V</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">
+            <span class="sr-only">Menu</span><i class="fas fa-bars" aria-hidden="true"></i>
+          </button>
+          <ul id="nav-links">
+            <li><a href="#work">Work</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+          <button class="theme-toggle" aria-label="Toggle light and dark theme">
+            <i class="fas fa-sun" aria-hidden="true"></i>
+          </button>
+        </nav>
       </div>
-    </nav>
+    </header>
 
-    <section class="home" id="home">
-      <div class="home__animated-background"></div>
-      <div class="max-width">
-        <div class="home-content">
-          <div class="text-1">whoami</div>
-          <div class="text-2">Karneeshkar V</div>
-          <div class="text-3">&gt; <span class="typing"></span></div>
-          <div class="text-4"><span class="typing-2"></span></div>
-          <p class="home-tagline">
-            Software Engineer building production-scale <strong>AI Inference</strong> and <strong>AI Engineering</strong> systems.
-            <br />
-            Currently Tech Lead at 2Cents Capital &middot; Based in Bengaluru, India.
+    <main id="main">
+      <section class="hero" id="top">
+        <canvas class="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-veil" aria-hidden="true"></div>
+        <div class="wrap">
+          <p class="kicker">Quant &middot; trading, AI, embedded &middot; Mumbai</p>
+          <h1 class="display">From silicon<br /><em>to</em> signal.</h1>
+          <p class="lede">
+            Quant at <a href="https://m.phillipcapital.in/" target="_blank" rel="noopener noreferrer">PhillipCapital</a>.
+            Before that, first engineering hire and Tech Lead at 2Cents Capital: live trading systems, AI inference and apps used by thousands.
           </p>
-          <div class="arrow">
-            <div class="curve"></div>
-            <div class="point"></div>
+          <div class="actions">
+            <a href="#work" class="btn btn-solid">See the work <span aria-hidden="true">&rarr;</span></a>
+            <a href="./latex_resume/main_resume.pdf" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Download resume <span aria-hidden="true">&rarr;</span></a>
           </div>
-          <a href="#contact">Contact me</a>
+
+          <dl class="stats">
+            <div><dt>App Store rating</dt><dd>4.8</dd></div>
+            <div><dt>Engineers led</dt><dd>10+</dd></div>
+            <div><dt>Shipped mobile apps</dt><dd>2</dd></div>
+            <div><dt>App cold start</dt><dd>&lt;500ms</dd></div>
+          </dl>
         </div>
-      </div>
-    </section>
+        <div class="sim-bar">
+          <span class="sim-name" aria-live="polite"></span>
+          <div class="sim-picker" role="group" aria-label="Choose a background simulation"></div>
+        </div>
+      </section>
 
-    <section class="projects" id="projects">
-      <div class="max-width">
-        <h2 class="title">My Projects</h2>
-        <div class="project-content">
-          <div class="card">
-            <div class="box">
-              <div class="project-title">
-                Valura AI &mdash; AI Investment Platform
-              </div>
-              <div class="tech-stack">
-                React Native &middot; Go &middot; vLLM &middot; Triton &middot; Agno &middot; LLMs &middot; PostgreSQL &middot; Supabase
-              </div>
-              <div class="date">2024 &mdash; Present &middot; Live on iOS &amp; Android</div>
-              <ul>
-                <li>
-                  Shipped an AI-powered investment platform on iOS &amp; Android from scratch to production &mdash; 4.8-star App Store rating, sub-500&nbsp;ms cold-start latency, thousands of active users.
-                </li>
-                <li>
-                  Led a team of five engineers building end-to-end LLM pipelines using both open-source and closed-source models, served at scale with <strong>vLLM</strong> and <strong>Triton Inference Server</strong>.
-                </li>
-                <li>
-                  Designed scalable PostgreSQL architectures on Supabase Self-Hosted managing 10,000+ stock-market data points with efficient indexing, querying, and real-time updates.
-                </li>
-                <li>
-                  Integrated computer-use automation and <strong>Agno</strong>-based agent workflows to generate financial insights at scale.
-                </li>
+      <section class="section" id="work">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <div>
+              <p class="eyebrow"><span>01</span>Selected work</p>
+              <h2>Built and shipped</h2>
+            </div>
+            <a class="more" href="https://github.com/KarneeshkarV" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&rarr;</span></a>
+          </header>
+
+          <article class="feature reveal">
+            <div class="feature-main">
+              <p class="meta"><span class="accent">Featured</span> / 2024 &ndash; now</p>
+              <h3>Valura AI</h3>
+              <p class="feature-sub">AI investment platform, architected from day one.</p>
+            </div>
+            <div class="feature-body">
+              <ul class="points">
+                <li>Shipped to thousands of active users with a 4.8-star App Store rating and sub-500&nbsp;ms cold start.</li>
+                <li>Led five engineers building open- and closed-model LLM pipelines served on <strong>vLLM</strong> and <strong>Triton Inference Server</strong>.</li>
+                <li>Stored and streamed 10,000+ real-time market data points in PostgreSQL on self-hosted Supabase.</li>
+                <li>Built computer-use automation and <strong>Agno</strong> agent workflows to generate financial insights.</li>
               </ul>
-              <div class="store-links">
-                <a
-                  href="https://valura.ai/"
-                  class="github-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><i class="fas fa-external-link-alt"></i> valura.ai</a
-                >
-                <a
-                  href="https://apps.apple.com/us/app/valura-ai/id6752678259"
-                  class="github-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><i class="fab fa-apple"></i> App Store</a
-                >
-                <a
-                  href="https://play.google.com/store/apps/details?id=ai.valura.invester"
-                  class="github-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><i class="fab fa-google-play"></i> Google Play</a
-                >
+              <p class="stack">React Native &middot; Go &middot; vLLM &middot; Triton &middot; Agno &middot; PostgreSQL &middot; Supabase</p>
+              <div class="links">
+                <a href="https://valura.ai/" target="_blank" rel="noopener noreferrer">valura.ai <span aria-hidden="true">&nearr;</span></a>
+                <a href="https://apps.apple.com/us/app/valura-ai/id6752678259" target="_blank" rel="noopener noreferrer">App Store <span aria-hidden="true">&nearr;</span></a>
+                <a href="https://play.google.com/store/apps/details?id=ai.valura.invester" target="_blank" rel="noopener noreferrer">Google Play <span aria-hidden="true">&nearr;</span></a>
               </div>
             </div>
-          </div>
+          </article>
 
-          <div class="card">
-            <div class="box">
-              <div class="project-title">
-                Level2 &mdash; Gym Management Platform
+          <div class="grid-2">
+            <article class="item reveal">
+              <div class="item-head">
+                <h3><a href="https://www.level2.in/" target="_blank" rel="noopener noreferrer">Level2 <span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
+                <span class="tag">2025</span>
               </div>
-              <div class="tech-stack">
-                React Native &middot; Go &middot; AWS &middot; PostgreSQL
+              <p>Gym management app on iOS and Android with event-driven, sub-second client sync. On-device facial biometrics let members enroll on their phone and authenticate at the gym terminal.</p>
+              <p class="stack">React Native &middot; Go &middot; AWS &middot; PostgreSQL</p>
+              <div class="links">
+                <a href="https://apps.apple.com/us/app/level2-gym/id6758073347" target="_blank" rel="noopener noreferrer">App Store <span aria-hidden="true">&nearr;</span></a>
+                <a href="https://play.google.com/store/apps/details?id=com.level2.mobile&amp;hl=en_IN" target="_blank" rel="noopener noreferrer">Google Play <span aria-hidden="true">&nearr;</span></a>
               </div>
-              <div class="date">2025 &middot; Live on iOS &amp; Android</div>
-              <ul>
-                <li>
-                  Shipped a cross-platform gym management app live on the iOS App Store and Google Play &mdash; workout tracking, member management, and scheduling for gym owners and trainers.
-                </li>
-                <li>
-                  Built an event-driven sync architecture achieving sub-second consistency across distributed mobile clients.
-                </li>
-                <li>
-                  Built on-device <strong>facial biometrics</strong> &mdash; members enroll their biometrics from their phone and authenticate at the gym&rsquo;s in-device terminal.
-                </li>
-              </ul>
-              <div class="store-links">
-                <a
-                  href="https://www.level2.in/"
-                  class="github-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><i class="fas fa-external-link-alt"></i> level2.in</a
-                >
-                <a
-                  href="https://apps.apple.com/us/app/level2-gym/id6758073347"
-                  class="github-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><i class="fab fa-apple"></i> App Store</a
-                >
-                <a
-                  href="https://play.google.com/store/apps/details?id=com.level2.mobile&hl=en_IN"
-                  class="github-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><i class="fab fa-google-play"></i> Google Play</a
-                >
-              </div>
-            </div>
-          </div>
+            </article>
 
-          <div class="card">
-            <div class="box">
-              <div class="project-title">
-                Naar &mdash; Restaurant Operations Platform
+            <article class="item reveal">
+              <div class="item-head">
+                <h3><a href="https://naarkuwait.com/en" target="_blank" rel="noopener noreferrer">Naar <span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
+                <span class="tag">2025</span>
               </div>
-              <div class="tech-stack">
-                Next.js &middot; Node.js &middot; PostgreSQL &middot; AWS
-              </div>
-              <div class="date">2025 &middot; Live deployment</div>
-              <ul>
-                <li>
-                  Built and deployed a full-stack restaurant platform &mdash; admin dashboard, kitchen display, and customer ordering &mdash; reducing order processing time by 50%.
-                </li>
-                <li>
-                  Implemented role-based access control and a real-time order pipeline supporting concurrent multi-interface sessions.
-                </li>
-              </ul>
-              <a
-                href="https://naarkuwait.com/en"
-                class="github-link"
-                target="_blank"
-                rel="noopener noreferrer"
-                ><i class="fas fa-external-link-alt"></i> naarkuwait.com</a
-              >
-            </div>
-          </div>
+              <p>Restaurant platform covering customer ordering, kitchen displays and admin controls. Cut order processing time by 50% with role-based access and a real-time pipeline for concurrent sessions.</p>
+              <p class="stack">Next.js &middot; Node.js &middot; PostgreSQL &middot; AWS</p>
+            </article>
 
-          <div class="card">
-            <div class="box">
-              <div class="project-title">
-                LLaMA 3.1 Fine-Tuning for Code Reasoning
+            <article class="item reveal">
+              <div class="item-head">
+                <h3><a href="https://huggingface.co/PoppingFace468/test_llama1" target="_blank" rel="noopener noreferrer">LLaMA 3.1 code reasoning <span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
+                <span class="tag">2025</span>
               </div>
-              <div class="tech-stack">
-                Python &middot; PyTorch &middot; GRPO &middot; Hugging Face &middot; Gemma 3
-              </div>
-              <div class="date">Apr 2025</div>
-              <ul>
-                <li>
-                  Fine-tuned LLaMA-3.1 8B using GRPO (DeepSeek-R1 methodology) with Gemma 3 as the reward model to improve chain-of-thought code reasoning.
-                </li>
-                <li>
-                  Achieved 15% pass@1 improvement on custom benchmarks and 10% uplift on public coding benchmarks.
-                </li>
-              </ul>
-              <a
-                href="https://huggingface.co/PoppingFace468/test_llama1"
-                class="github-link"
-                target="_blank"
-                rel="noopener noreferrer"
-                ><span class="hf-icon" aria-hidden="true">&#129303;</span> View on Hugging Face</a
-              >
-            </div>
-          </div>
+              <p>Fine-tuned LLaMA-3.1 8B using GRPO (DeepSeek-R1 method) with Gemma 3 as the reward model. Gained +15% pass@1 on custom and +10% on public coding benchmarks.</p>
+              <p class="stack">PyTorch &middot; GRPO &middot; Hugging Face &middot; Gemma 3</p>
+            </article>
 
-          <div class="card">
-            <div class="box">
-              <div class="project-title">Social Media Automation Engine</div>
-              <div class="tech-stack">
-                Python &middot; FastAPI &middot; Redis &middot; AWS &middot; Meta Graph API
+            <article class="item reveal">
+              <div class="item-head">
+                <h3><a href="https://github.com/KarneeshkarV/AI-Instagram-Manager" target="_blank" rel="noopener noreferrer">Social automation engine <span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
+                <span class="tag">2024</span>
               </div>
-              <div class="date">2024</div>
-              <ul>
-                <li>
-                  Built a cloud-native service processing 1,000+ daily interactions at 99.5% uptime with LLM-powered sentiment analysis (88% accuracy).
-                </li>
-                <li>
-                  Implemented a Redis caching layer that reduced external API calls by 65% and kept p50 latency under 500&nbsp;ms.
-                </li>
-              </ul>
-              <a
-                href="https://github.com/KarneeshkarV/AI-Instagram-Manager"
-                class="github-link"
-                target="_blank"
-                rel="noopener noreferrer"
-                ><i class="fab fa-github"></i> View on GitHub</a
-              >
-            </div>
-          </div>
+              <p>Processes 1,000+ daily interactions at 99.5% uptime using LLM sentiment analysis at 88% accuracy. Redis caching cut external API calls by 65% and kept p50 latency under 500&nbsp;ms.</p>
+              <p class="stack">FastAPI &middot; Redis &middot; AWS &middot; Meta Graph API</p>
+            </article>
 
-          <div class="card">
-            <div class="box">
-              <div class="project-title">
-                VR Gesture-Recognition Gloves
+            <article class="item reveal">
+              <div class="item-head">
+                <h3><a href="https://github.com/KarneeshkarV/VR-gloves" target="_blank" rel="noopener noreferrer">VR gesture gloves <span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
+                <span class="tag">2024</span>
               </div>
-              <div class="tech-stack">
-                ESP32 &middot; Unity &middot; C# &middot; Python &middot; Flex Sensors &middot; IMU
-              </div>
-              <div class="date">Sept 2024</div>
-              <ul>
-                <li>
-                  Built ML-powered VR gloves classifying 15+ hand gestures at 92% accuracy via flex-sensor signal processing on ESP32.
-                </li>
-                <li>
-                  Created a configuration UI mapping gestures to 20+ system commands; integrated with Unity for gaming and assistive-tech use cases.
-                </li>
-              </ul>
-              <a
-                href="https://github.com/KarneeshkarV/VR-gloves"
-                class="github-link"
-                target="_blank"
-                rel="noopener noreferrer"
-                ><i class="fab fa-github"></i> View on GitHub</a
-              >
-            </div>
-          </div>
+              <p>ESP32 flex-sensor gloves that classify 15+ hand gestures at 92% accuracy. Maps gestures to 20+ system commands and integrates with Unity for games and assistive tech.</p>
+              <p class="stack">ESP32 &middot; Unity &middot; C# &middot; Python &middot; IMU</p>
+            </article>
 
-          <div class="card">
-            <div class="box">
-              <div class="project-title">
-                Edge Sports Analytics System
+            <article class="item reveal">
+              <div class="item-head">
+                <h3><a href="https://github.com/KarneeshkarV/Jump-height-ES" target="_blank" rel="noopener noreferrer">Edge sports analytics <span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
+                <span class="tag">2024</span>
               </div>
-              <div class="tech-stack">
-                ESP32 &middot; PyTorch &middot; OpenCV &middot; Flask &middot; MPU6050
-              </div>
-              <div class="date">2024</div>
-              <ul>
-                <li>
-                  Deployed real-time computer vision on ESP32 for biomechanical analysis; fused IMU, VO<sub>2</sub> max, and temperature sensor data.
-                </li>
-                <li>
-                  Built a Flask/Plotly analytics dashboard and trained an ensemble classifier delivering actionable performance feedback to athletes.
-                </li>
-              </ul>
-              <a
-                href="https://github.com/KarneeshkarV/Jump-height-ES"
-                class="github-link"
-                target="_blank"
-                rel="noopener noreferrer"
-                ><i class="fab fa-github"></i> View on GitHub</a
-              >
-            </div>
-          </div>
+              <p>Runs real-time biomechanics computer vision on ESP32 alongside IMU, VO<sub>2</sub> max and temperature sensors. An ensemble classifier and Flask/Plotly dashboard deliver athlete feedback.</p>
+              <p class="stack">ESP32 &middot; PyTorch &middot; OpenCV &middot; Flask</p>
+            </article>
 
-          <div class="card">
-            <div class="box">
-              <div class="project-title">
-                Smart Rhesus Macaque Deterrent System
+            <article class="item reveal">
+              <div class="item-head">
+                <h3>Macaque deterrent system</h3>
+                <span class="tag">2024</span>
               </div>
-              <div class="tech-stack">
-                Raspberry Pi &middot; Jetson Nano &middot; PyTorch &middot; Computer Vision &middot; Ultrasonics
-              </div>
-              <div class="date">Mar 2024</div>
-              <ul>
-                <li>
-                  Developed an edge-deployed computer-vision system identifying macaques with 94% accuracy across varied lighting conditions.
-                </li>
-                <li>
-                  Created a deterrent system using directional ultrasonic emitters, reducing campus intrusions by 90%.
-                </li>
-                <li>
-                  Implemented power management reducing energy consumption by 35% for solar-powered deployment.
-                </li>
-              </ul>
-            </div>
-          </div>
+              <p>Detects macaques at 94% accuracy on edge hardware in varied light. Directional ultrasonic emitters cut campus intrusions by 90%, and power management saves 35% for solar deployment.</p>
+              <p class="stack">Jetson Nano &middot; Raspberry Pi &middot; PyTorch &middot; Ultrasonics</p>
+            </article>
 
-          <div class="card">
-            <div class="box">
-              <div class="project-title">
-                ProjectTheata &mdash; Backend
+            <article class="item reveal">
+              <div class="item-head">
+                <h3><a href="https://github.com/KarneeshkarV/ProjectTheata-Backend" target="_blank" rel="noopener noreferrer">ProjectTheata backend <span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
+                <span class="tag">2024</span>
               </div>
-              <div class="tech-stack">
-                Go &middot; PostgreSQL &middot; REST APIs
-              </div>
-              <div class="date">2024</div>
-              <ul>
-                <li>
-                  Open-source Go backend service exploring idiomatic Go patterns, structured logging, and clean modular architecture.
-                </li>
-              </ul>
-              <a
-                href="https://github.com/KarneeshkarV/ProjectTheata-Backend"
-                class="github-link"
-                target="_blank"
-                rel="noopener noreferrer"
-                ><i class="fab fa-github"></i> View on GitHub</a
-              >
-            </div>
+              <p>Open-source Go and PostgreSQL REST backend built around idiomatic Go patterns, structured logging and modular packages.</p>
+              <p class="stack">Go &middot; PostgreSQL &middot; REST</p>
+            </article>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="experience" id="experience">
-      <div class="max-width">
-        <h2 class="title">My Experience</h2>
-        <div class="exp-content">
-          <div class="card">
-            <div class="box">
-              <div class="company">2Cents Capital</div>
-              <div class="position">Software Engineer II / Tech Lead</div>
-              <div class="duration">Jul 2025 &mdash; Present &middot; Bengaluru, India</div>
-              <ul>
-                <li>
-                  First engineer hire; built and led a team of 10+ across mobile, AI, and quantitative finance &mdash; defined technical architecture, hiring bar, and engineering processes from day zero.
-                </li>
-                <li>
-                  Shipped <strong>Valura AI</strong> (iOS + Android), an AI-powered investment platform, from scratch to production &mdash; 4.8-star App Store rating, sub-500&nbsp;ms cold-start latency, thousands of active users.
-                </li>
-                <li>
-                  Built a multi-agent AI system handling onboarding, support, and market intelligence &mdash; cut manual support tickets by 40% and reduced operational costs by 30%.
-                </li>
-                <li>
-                  Designed algorithmic trading infrastructure: real-time market data ingestion, backtesting framework, and automated order execution pipeline processing live trades.
-                </li>
-                <li>
-                  Established CI/CD, automated testing, and observability stack &mdash; reduced post-release bugs by 60% and maintained 95% on-time release cadence.
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="box">
-              <div class="company">Visteon (Jaguar Land Rover)</div>
-              <div class="position">Software Engineer</div>
-              <div class="duration">Jan 2025 &mdash; Jun 2025 &middot; Chennai, India</div>
-              <ul>
-                <li>
-                  Built diagnostic routines for JLR vehicle platforms with 96% anomaly detection accuracy; optimized SOME/IP middleware in C, cutting service-discovery latency by 25%.
-                </li>
-                <li>
-                  Achieved 99.8% unit-test coverage across ASIL safety-critical code paths with zero compliance deviations.
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="box">
-              <div class="company">Procter &amp; Gamble</div>
-              <div class="position">Automation Developer</div>
-              <div class="duration">Dec 2024 &mdash; Jan 2025 &middot; Hyderabad, India</div>
-              <ul>
-                <li>
-                  Deployed IIoT telemetry across 5 manufacturing lines ingesting 2M+ data points/day at 99.9% uptime &mdash; eliminated 40% of manual quality inspections.
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="box">
-              <div class="company">Tynatech Ingenious</div>
-              <div class="position">IoT Developer</div>
-              <div class="duration">May 2024 &mdash; Jun 2024 &middot; Noida, India</div>
-              <ul>
-                <li>
-                  Built REST API gateway connecting 50+ LoRaWAN edge devices to cloud; optimized UART layer for 30% throughput gain and implemented MQTT streaming at 100+ msg/s.
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="box">
-              <div class="company">Hindustan Aeronautics Ltd (HAL)</div>
-              <div class="position">R&amp;D Developer</div>
-              <div class="duration">Aug 2023 &mdash; Sep 2023 &middot; Bangalore, India</div>
-              <ul>
-                <li>
-                  Optimized autopilot control algorithms reducing computational overhead by 22%; built a C++ simulation framework covering 200+ control-system test scenarios.
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="box">
-              <div class="company">UpWork</div>
-              <div class="position">Freelance Developer</div>
-              <div class="duration">Nov 2024 &mdash; Jan 2025</div>
-              <ul>
-                <li>
-                  Built an enterprise-grade RAG system for legal applications reaching 92% retrieval accuracy with vector databases and fine-tuned LLMs.
-                </li>
-                <li>
-                  Developed embedded audio-processing solutions on STM32/ESP32 platforms with 10% improved memory efficiency.
-                </li>
-                <li>
-                  Delivered 5+ projects with a 4.9/5 average client rating and 100% satisfaction.
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="box">
-              <div class="company">Intellect Design Arena</div>
-              <div class="position">Software Developer</div>
-              <div class="duration">Sep 2024 &mdash; Dec 2024</div>
-              <ul>
-                <li>
-                  Built PHP/WordPress financial-services websites with 10% faster page-load times.
-                </li>
-                <li>
-                  Managed AWS infrastructure for 2+ web apps with auto-scaling at 99.9% availability; built real-time engagement and conversion dashboards.
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="expertise" id="heartfelt-design">
-      <div class="max-width">
-        <h2 class="title">Software Development Expertise</h2>
-        <div class="expertise-inner">
-          <header class="expertise-header">
-            <div class="expertise-headline">
-              <span class="expertise-kicker">// what i build</span>
-              <h3>Robust, scalable systems<br />from silicon to cloud.</h3>
-            </div>
-            <div class="expertise-copy">
-              <p>
-                I tackle every project with a strong foundation in software
-                engineering principles &mdash; each solution reliable,
-                maintainable, and efficient.
-              </p>
-              <p>
-                A <strong>systematic development approach</strong> combined with
-                <strong>pragmatic problem solving</strong> drives delivery of
-                high-quality, scalable applications.
-              </p>
-              <p>
-                My commitment is to ship software that is not only functional
-                but optimized for performance and longevity.
-              </p>
+      <section class="section" id="experience">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <div>
+              <p class="eyebrow"><span>02</span>Experience</p>
+              <h2>Work history</h2>
             </div>
           </header>
 
-          <div class="expertise-grid">
-            <article class="service-card">
-              <div class="icon">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M5.07 19.08L3.42 17.58L10.92 10.08L13.92 13.08L19.5 7.5L21 9L13.92 16.08L10.92 13.08L5.07 18.92L5.07 19.08Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M15 3.42L15.84 5.03L17.58 5.58L16.54 6.98L16.66 8.84L15 7.92L13.34 8.84L13.46 6.98L12.42 5.58L14.16 5.03L15 3.42Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
+          <ol class="timeline">
+            <li class="role reveal">
+              <p class="when">Jun 2026 &ndash; Present<br /><span>Mumbai</span></p>
+              <div>
+                <h3><a href="https://m.phillipcapital.in/" target="_blank" rel="noopener noreferrer">PhillipCapital</a></h3>
+                <p class="position">Quant</p>
               </div>
-              <h3 class="service-title">Backend Development</h3>
-              <p class="service-description">REST APIs, FastAPI, Axum, Node.js, PHP</p>
-            </article>
-
-            <article class="service-card">
-              <div class="icon">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M12 2L14.32 8.68L21 11L14.32 13.32L12 20L9.68 13.32L3 11L9.68 8.68L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M5 4L6.32 7.68L10 9L6.32 10.32L5 14L3.68 10.32L0 9L3.68 7.68L5 4Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(15, 15) scale(0.5)" />
-                </svg>
+            </li>
+            <li class="role reveal">
+              <p class="when">Jul 2025 &ndash; May 2026<br /><span>Mumbai</span></p>
+              <div>
+                <h3>2Cents Capital</h3>
+                <p class="position">Software Engineer II / Tech Lead</p>
+                <ul class="points">
+                  <li>First engineering hire. Built a team of 10+ engineers across mobile, AI and quant finance, and set the architecture and hiring bar.</li>
+                  <li>Architected and shipped <strong>Valura AI</strong> on iOS and Android from zero to production.</li>
+                  <li>Built a multi-agent system for onboarding, support and market intelligence. Cut manual tickets by 40% and operating costs by 30%.</li>
+                  <li>Designed algorithmic trading infrastructure for real-time market data ingestion, backtesting and automated live order execution.</li>
+                  <li>Put CI/CD, automated testing and observability in place. Cut post-release bugs by 60% and hit 95% on-time releases.</li>
+                </ul>
               </div>
-              <h3 class="service-title">AI &amp; Automation</h3>
-              <p class="service-description">LLMs, RAG, Function Calling, Workflow Automation</p>
-            </article>
-
-            <article class="service-card active">
-              <div class="icon">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="3" y="4" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.5" />
-                  <path d="M8 20L16 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                  <path d="M12 16L12 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                </svg>
+            </li>
+            <li class="role reveal">
+              <p class="when">Jan 2025 &ndash; Jun 2025<br /><span>Chennai</span></p>
+              <div>
+                <h3>Visteon (Jaguar Land Rover)</h3>
+                <p class="position">Software Engineer</p>
+                <ul class="points">
+                  <li>Built diagnostic routines for JLR platforms at 96% anomaly detection accuracy. Optimized SOME/IP middleware in C to cut service-discovery latency by 25%.</li>
+                  <li>Hit 99.8% unit-test coverage across ASIL safety-critical paths with zero compliance deviations.</li>
+                </ul>
               </div>
-              <h3 class="service-title">Cloud Solutions</h3>
-              <p class="service-description">AWS, DigitalOcean, Azure, Docker</p>
-            </article>
-
-            <article class="service-card">
-              <div class="icon">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M6 8L2 12L6 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M18 8L22 12L18 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M14.5 4L9.5 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
+            </li>
+            <li class="role reveal">
+              <p class="when">Dec 2024 &ndash; Jan 2025<br /><span>Hyderabad</span></p>
+              <div>
+                <h3>Procter &amp; Gamble</h3>
+                <p class="position">Automation Developer</p>
+                <ul class="points">
+                  <li>Built IIoT telemetry across 5 manufacturing lines handling 2M+ daily data points at 99.9% uptime. Cut manual quality inspections by 40%.</li>
+                </ul>
               </div>
-              <h3 class="service-title">Frontend Development</h3>
-              <p class="service-description">React, JavaScript, Responsive UI, UX Design</p>
-            </article>
-          </div>
+            </li>
+            <li class="role reveal">
+              <p class="when">Nov 2024 &ndash; Jan 2025<br /><span>Remote</span></p>
+              <div>
+                <h3>Upwork</h3>
+                <p class="position">Freelance Developer</p>
+                <ul class="points">
+                  <li>Built a legal RAG system using vector databases and fine-tuned LLMs at 92% retrieval accuracy.</li>
+                  <li>Wrote embedded audio processing on STM32 and ESP32 with 10% better memory efficiency.</li>
+                  <li>Delivered 5+ client projects with a 4.9/5 average rating.</li>
+                </ul>
+              </div>
+            </li>
+            <li class="role reveal">
+              <p class="when">Sep 2024 &ndash; Dec 2024<br /><span>Chennai</span></p>
+              <div>
+                <h3>Intellect Design Arena</h3>
+                <p class="position">Software Developer</p>
+                <ul class="points">
+                  <li>Built PHP/WordPress financial-services sites and cut page load times by 10%.</li>
+                  <li>Managed auto-scaling AWS infrastructure for 2+ apps at 99.9% availability and built real-time engagement dashboards.</li>
+                </ul>
+              </div>
+            </li>
+            <li class="role reveal">
+              <p class="when">May 2024 &ndash; Jun 2024<br /><span>Noida</span></p>
+              <div>
+                <h3>Tynatech Ingenious</h3>
+                <p class="position">IoT Developer</p>
+                <ul class="points">
+                  <li>Built a REST gateway connecting 50+ LoRaWAN edge devices to the cloud. Sped up the UART layer by 30% and streamed MQTT at 100+ msg/s.</li>
+                </ul>
+              </div>
+            </li>
+            <li class="role reveal">
+              <p class="when">Aug 2023 &ndash; Sep 2023<br /><span>Bengaluru</span></p>
+              <div>
+                <h3>Hindustan Aeronautics Ltd (HAL)</h3>
+                <p class="position">R&amp;D Developer</p>
+                <ul class="points">
+                  <li>Cut compute overhead in autopilot control algorithms by 22%. Built a C++ simulation framework testing 200+ control-system scenarios.</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="skills" id="tech-skills">
-      <div class="max-width">
-        <h2 class="title">Tech Skills</h2>
-        <div class="skills-content">
-          <div class="column left">
-            <div class="text">Technologies I work with</div>
-            <p>
-              Hands-on experience across the full stack &mdash; from embedded sensor firmware up through LLM fine-tuning and production cloud infrastructure.
-            </p>
-            <br />
-            <ul>
-              <li><strong>Languages:</strong> Python, Go, TypeScript / JavaScript, Rust, C / C++, SQL, Bash</li>
-              <li><strong>Backend &amp; Cloud:</strong> Node.js, FastAPI, Flask, REST APIs, AWS (EC2, S3, Lambda), Docker, CI/CD, Git</li>
-              <li><strong>Frontend &amp; Mobile:</strong> React Native, Next.js, React, iOS / Android deployment</li>
-              <li><strong>AI / ML:</strong> PyTorch, TensorFlow, LLM fine-tuning (RLHF / GRPO), RAG pipelines, multi-agent systems, OpenCV</li>
-              <li><strong>Data:</strong> PostgreSQL, MongoDB, Redis, MySQL, SQLite, real-time streaming pipelines</li>
-              <li><strong>Embedded:</strong> ESP32, STM32, Zephyr RTOS, LoRaWAN, MQTT, sensor fusion</li>
-            </ul>
-          </div>
-          <div class="column right">
-            <div class="bars">
-              <div class="info">
-                <span>Python</span>
-                <span>90%</span>
-              </div>
-              <div class="line python"></div>
+      <section class="section" id="skills">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <div>
+              <p class="eyebrow"><span>03</span>Skills</p>
+              <h2>What I work with</h2>
             </div>
-            <div class="bars">
-              <div class="info">
-                <span>Go</span>
-                <span>85%</span>
-              </div>
-              <div class="line java"></div>
-            </div>
-            <div class="bars">
-              <div class="info">
-                <span>TypeScript</span>
-                <span>80%</span>
-              </div>
-              <div class="line javascript"></div>
-            </div>
-            <div class="bars">
-              <div class="info">
-                <span>Rust</span>
-                <span>70%</span>
-              </div>
-              <div class="line react"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+          </header>
 
-    <section class="about" id="about">
-      <div class="max-width">
-        <h2 class="title">About Me</h2>
-        <div class="about-content">
-          <div class="column left">
-            <img src="./temp.png" alt="Karneeshkar V - Photo" />
-          </div>
-          <div class="column right">
-            <div class="text">Who am I?</div>
-            <p>
-              I&rsquo;m a software engineer working across AI, fintech, and embedded systems. Currently Tech Lead at <strong>2Cents Capital</strong>, where I was the first engineering hire and now lead a team of 10+ across mobile, AI, and quantitative finance.
-            </p>
-            <p>
-              I&rsquo;ve shipped production iOS/Android apps with thousands of active users, built multi-agent AI systems running real customer journeys, and designed algorithmic trading infrastructure for live markets. Previously: <strong>Visteon (Jaguar Land Rover)</strong>, <strong>Procter &amp; Gamble</strong>, and <strong>HAL</strong>.
-            </p>
-            <p>
-              B.Tech in Electronics &amp; Computer Engineering from <strong>VIT Chennai</strong> (8.66 / 10). Outside of work I&rsquo;m a vim user (try pressing <kbd>?</kbd> on this page), neovim config tinkerer, and into Linux daily-drivers.
-            </p>
-            <a
-              href="./latex_resume/main_resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Download Resume</a
-            >
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <section class="contact" id="contact">
-      <div class="max-width">
-        <h2 class="title">Contact Me</h2>
-        <div class="contact-content">
-          <div class="column left">
-            <div class="text">Get in Touch</div>
-            <p>
-              I'm always open to discussing new projects, creative ideas or
-              opportunities to be part of your visions.
-            </p>
-            <div class="icons">
-              <div class="row">
-                <i class="fas fa-user"></i>
-                <div class="info">
-                  <div class="head">Name</div>
-                  <div class="sub-title">Karneeshkar V</div>
-                </div>
-              </div>
-              <div
-                class="row"
-                onclick="window.location.href='mailto:karneeshkar68@gmail.com?subject=Hire%20Me&body=Hello%20Karneeshkar%2C%0A%0AI%20am%20interested%20in%20discussing%20a%20potential%20project%20or%20opportunity%20with%20you.%20Please%20let%20me%20know%20your%20availability%20for%20a%20conversation.%0A%0AThank%20you!';"
-                style="cursor: pointer"
-              >
-                <i class="fas fa-envelope"></i>
-                <div class="info">
-                  <div class="head">Email</div>
-                  <div class="sub-title">karneeshkar68@gmail.com</div>
-                </div>
-              </div>
-              <div
-                class="row"
-                onclick="window.location.href='tel:+919910977193';"
-                style="cursor: pointer"
-              >
-                <i class="fas fa-phone"></i>
-                <div class="info">
-                  <div class="head">Phone</div>
-                  <div class="sub-title">+91 99109 77193</div>
-                </div>
-              </div>
-              <div class="row">
-                <i class="fas fa-map-marker-alt"></i>
-                <div class="info">
-                  <div class="head">Based in</div>
-                  <div class="sub-title">Bengaluru, India</div>
-                </div>
-              </div>
+          <div class="skills reveal">
+            <div class="skill">
+              <h3>Languages</h3>
+              <p>Python, Go, TypeScript, Rust, C, C++, SQL, Bash</p>
+            </div>
+            <div class="skill">
+              <h3>AI / ML</h3>
+              <p>PyTorch, TensorFlow, vLLM, Triton, RLHF and GRPO fine-tuning, RAG, multi-agent systems, OpenCV</p>
+            </div>
+            <div class="skill">
+              <h3>Backend &amp; cloud</h3>
+              <p>Node.js, FastAPI, Flask, REST, AWS (EC2, S3, Lambda), DigitalOcean, Azure, Docker, CI/CD</p>
+            </div>
+            <div class="skill">
+              <h3>Frontend &amp; mobile</h3>
+              <p>React Native, Next.js, React, App Store and Play Store releases</p>
+            </div>
+            <div class="skill">
+              <h3>Data</h3>
+              <p>PostgreSQL, Supabase, MongoDB, Redis, MySQL, SQLite, real-time streaming</p>
+            </div>
+            <div class="skill">
+              <h3>Embedded</h3>
+              <p>ESP32, STM32, Zephyr RTOS, LoRaWAN, MQTT, sensor fusion</p>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <footer class="footer" role="contentinfo">
-      <div class="footer-container">
-        <div class="footer-main">
-          <div class="footer-brand">
-            <span class="footer-name">Karneeshkar V.</span>
-            <span class="footer-year">&copy; 2026</span>
-          </div>
-          <div class="footer-social">
-            <a
-              href="https://www.linkedin.com/in/karneeshkar-velmurugan/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              class="footer-social-link"
-            >
-              <i class="fab fa-linkedin"></i>
-            </a>
-            <a
-              href="https://github.com/KarneeshkarV"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              class="footer-social-link"
-            >
-              <i class="fab fa-github"></i>
-            </a>
-            <a
-              href="https://x.com/crackedkar"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="X (Twitter)"
-              class="footer-social-link"
-            >
-              <i class="fab fa-x-twitter"></i>
-            </a>
-            <a
-              href="https://wa.me/919910977193"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp"
-              class="footer-social-link"
-            >
-              <i class="fab fa-whatsapp"></i>
-            </a>
+      <section class="section" id="about">
+        <div class="wrap about">
+          <div class="reveal">
+            <p class="eyebrow"><span>04</span>About</p>
+            <h2>The short version</h2>
+            <div class="prose">
+              <p>I work as a quant at <strong>PhillipCapital</strong> in Mumbai. Before that, I was the first engineering hire at <strong>2Cents Capital</strong> and grew to lead 10+ engineers across mobile, AI and quant finance. That work spanned consumer iOS and Android apps, multi-agent automation and live trading systems.</p>
+              <p>Before fintech, I worked closer to hardware. I built automotive diagnostics and C middleware at <strong>Visteon (Jaguar Land Rover)</strong>, factory telemetry at <strong>Procter &amp; Gamble</strong> and autopilot simulation at <strong>HAL</strong>.</p>
+              <p>B.Tech in Electronics &amp; Computer Engineering from <strong>VIT Chennai</strong> (8.66 / 10). I daily-drive Linux and live in Neovim. Press <kbd>?</kbd> anywhere on this page.</p>
+            </div>
+            <a href="./latex_resume/main_resume.pdf" class="btn btn-solid" target="_blank" rel="noopener noreferrer">Download resume <span aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
-        <div class="footer-tagline">
-          <span
-            >Passionate about building robust, elegant, and innovative
-            solutions.</span
-          >
+      </section>
+
+      <section class="section contact" id="contact">
+        <div class="wrap">
+          <p class="eyebrow reveal"><span>05</span>Contact</p>
+          <h2 class="display contact-title reveal">Send a <em>note.</em></h2>
+          <p class="lede reveal">Open to new projects, ideas and teams building real software.</p>
+          <dl class="contact-list reveal">
+            <div>
+              <dt>Email</dt>
+              <dd><a href="mailto:karneeshkar68@gmail.com?subject=Hello%20Karneeshkar">karneeshkar68@gmail.com</a></dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd><a href="tel:+919910977193">+91 99109 77193</a></dd>
+            </div>
+            <div>
+              <dt>Based in</dt>
+              <dd>Mumbai, India</dd>
+            </div>
+          </dl>
         </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>&copy; 2026 Karneeshkar V</p>
+        <ul class="social">
+          <li><a href="https://www.linkedin.com/in/karneeshkar-velmurugan/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/KarneeshkarV" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://x.com/crackedkar" target="_blank" rel="noopener noreferrer">X</a></li>
+          <li><a href="https://wa.me/919910977193" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+        </ul>
       </div>
     </footer>
 
+    <aside class="vim-help" hidden aria-label="Keyboard motions">
+      <div class="vim-head">
+        <span>~/motions</span>
+        <button class="vim-close" aria-label="Close keyboard help"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+      </div>
+      <ul>
+        <li><kbd>j</kbd> scroll down</li>
+        <li><kbd>k</kbd> scroll up</li>
+        <li><kbd>gg</kbd> go to top</li>
+        <li><kbd>G</kbd> go to bottom</li>
+        <li><kbd>:q</kbd> exit</li>
+        <li><kbd>?</kbd> toggle help</li>
+      </ul>
+    </aside>
+
     <script src="script.js"></script>
+    <script src="hero-sim.js"></script>
   </body>
 </html>

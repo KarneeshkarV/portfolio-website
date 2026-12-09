@@ -1,339 +1,152 @@
-$(document).ready(function () {
-  $(window).scroll(function () {
-    if (this.scrollY > 20) {
-      $(".navbar").addClass("sticky");
-    } else {
-      $(".navbar").removeClass("sticky");
-    }
+const root = document.documentElement;
+const header = document.querySelector(".site-header");
+const navList = document.getElementById("nav-links");
+const navToggle = document.querySelector(".nav-toggle");
+const themeToggle = document.querySelector(".theme-toggle");
+const vimHelp = document.querySelector(".vim-help");
 
-    if (this.scrollY > 500) {
-      $(".scroll-up-btn").addClass("show");
-    } else {
-      $(".scroll-up-btn").removeClass("show");
-    }
-  });
-
-  $(".scroll-up-btn").click(function () {
-    $("html").animate({ scrollTop: 0 });
-    $("html").css("scrollBehavior", "auto");
-  });
-
-  $(".navbar .menu li a").click(function () {
-    $("html").css("scrollBehavior", "smooth");
-  });
-
-  $(".menu-btn").click(function () {
-    $(".navbar .menu").toggleClass("active");
-    $(".menu-btn i").toggleClass("active");
-  });
-
-  $(".vim-help-toggle").click(function () {
-    $(".vim-help").toggleClass("hidden");
-    const isHidden = $(".vim-help").hasClass("hidden");
-    localStorage.setItem("vimHelpHidden", isHidden);
-  });
-
-  if (localStorage.getItem("vimHelpHidden") === "true") {
-    $(".vim-help").addClass("hidden");
+function storage(key, value) {
+  try {
+    if (value === undefined) return localStorage.getItem(key);
+    localStorage.setItem(key, value);
+  } catch (e) {
+    return null;
   }
+}
 
-  var typed = new Typed(".typing", {
-    strings: [
-      "Software Engineer",
-      "Full Stack Developer",
-      "Problem Solver",
-      "Tech Enthusiast",
-    ],
-    typeSpeed: 55,
-    backSpeed: 35,
-    loop: true,
-  });
+// Header background after scroll
+function onScroll() {
+  header.classList.toggle("scrolled", window.scrollY > 12);
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
 
-  var typed2 = new Typed(".typing-2", {
-    strings: [
-      "Software Engineer",
-      "Full Stack Developer",
-      "Problem Solver",
-      "Tech Enthusiast",
-    ],
-    typeSpeed: 500,
-    backSpeed: 60,
-    loop: true,
-  });
-
-  $(".carousel").owlCarousel({
-    margin: 20,
-    loop: true,
-    autoplay: true,
-    autoplayTimeOut: 2000,
-    autoplayHoverPause: true,
-    responsive: {
-      0: {
-        items: 1,
-        nav: false,
-      },
-      600: {
-        items: 2,
-        nav: false,
-      },
-      1000: {
-        items: 3,
-        nav: false,
-      },
-    },
-  });
-
-  function animateSkillBars() {
-    const skillSection = document.getElementById("tech-skills");
-    if (!skillSection) return;
-    const bars = document.querySelectorAll(
-      ".skills .skills-content .column.right .bars .line"
-    );
-    const sectionTop = skillSection.getBoundingClientRect().top;
-    const windowHeight = window.innerHeight || document.documentElement.clientHeight;
-
-    if (sectionTop < windowHeight - 100) {
-      bars.forEach((bar) => {
-        bar.classList.add("animated");
-      });
-      window.removeEventListener("scroll", animateSkillBars);
-    }
-  }
-  window.addEventListener("scroll", animateSkillBars);
-  animateSkillBars();
-
-  function animateTimeline() {
-    const timelineItems = document.querySelectorAll(".timeline-item");
-    const windowHeight = window.innerHeight || document.documentElement.clientHeight;
-
-    timelineItems.forEach((item) => {
-      const rect = item.getBoundingClientRect();
-      if (rect.top < windowHeight - 100) {
-        item.classList.add("timeline-animate--visible");
-      }
-    });
-  }
-  window.addEventListener("scroll", animateTimeline);
-  animateTimeline();
-
-  const scrollAmount = 700;
-  const ggTimeout = 500;
-  let lastKeyPressTime = 0;
-  let lastKey = "";
-  let colonPressed = false;
-
-  $(document).on("keydown", function (event) {
-    const targetTagName = event.target.tagName.toLowerCase();
-    const isContentEditable = event.target.isContentEditable;
-
-    if (
-      targetTagName === "input" ||
-      targetTagName === "textarea" ||
-      isContentEditable
-    ) {
-      if (event.key === "g") {
-        lastKey = "";
-      }
-      colonPressed = false;
-      return;
-    }
-
-    const now = Date.now();
-
-    if (event.key === ":") {
-      colonPressed = true;
-      event.preventDefault();
-      return;
-    }
-
-    if (colonPressed && event.key === "q") {
-      if (confirm("Do you want to exit this website?")) {
-        window.close();
-        if (window.location.href) {
-          window.location.href = "about:blank";
-        }
-      }
-      colonPressed = false;
-      event.preventDefault();
-      return;
-    }
-
-    if (colonPressed && event.key !== "q") {
-      colonPressed = false;
-    }
-
-    switch (event.key) {
-      case "j":
-        window.scrollBy({
-          top: scrollAmount,
-          behavior: "auto",
-        });
-        lastKey = "";
-        break;
-      case "k":
-        window.scrollBy({
-          top: -scrollAmount,
-          behavior: "auto",
-        });
-        lastKey = "";
-        break;
-      case "g":
-        if (lastKey === "g" && now - lastKeyPressTime < ggTimeout) {
-          window.scrollTo({
-            top: 0,
-            behavior: "auto",
-          });
-          lastKey = "";
-        } else {
-          lastKey = "g";
-          lastKeyPressTime = now;
-        }
-        break;
-      case "G":
-        window.scrollTo({
-          top: document.body.scrollHeight,
-          behavior: "auto",
-        });
-        lastKey = "";
-        break;
-      case "?":
-        $(".vim-help").toggleClass("hidden");
-        lastKey = "";
-        break;
-      default:
-        lastKey = "";
-        break;
-    }
-
-    if (
-      [":", "j", "k", "g", "G", "?"].includes(event.key) &&
-      !isContentEditable &&
-      targetTagName !== "input" &&
-      targetTagName !== "textarea"
-    ) {
-      event.preventDefault();
-    }
-  });
-
-  $(window).on("blur", function () {
-    lastKey = "";
-    lastKeyPressTime = 0;
-    colonPressed = false;
-  });
-
-  if (typeof gsap !== "undefined") {
-    gsap.set(".ball", { xPercent: -50, yPercent: -50 });
-
-    const ball = document.querySelector(".ball");
-    const pos = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-    const mouse = { x: pos.x, y: pos.y };
-    const speed = 0.08;
-
-    const xSet = gsap.quickSetter(ball, "x", "px");
-    const ySet = gsap.quickSetter(ball, "y", "px");
-
-    window.addEventListener("mousemove", (e) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    });
-
-    gsap.ticker.add(() => {
-      const dt = 1.0 - Math.pow(1.0 - speed, gsap.ticker.deltaRatio());
-
-      pos.x += (mouse.x - pos.x) * dt;
-      pos.y += (mouse.y - pos.y) * dt;
-
-      xSet(pos.x);
-      ySet(pos.y);
-    });
-
-    const interactiveElements = document.querySelectorAll(
-      "a, button, kbd, .menu-btn, .vim-help-toggle, .scroll-up-btn"
-    );
-
-    interactiveElements.forEach((el) => {
-      el.addEventListener("mouseenter", () => {
-        gsap.to(ball, { duration: 0.2, scale: 1.3, autoAlpha: 0.7 });
-      });
-      el.addEventListener("mouseleave", () => {
-        gsap.to(ball, { duration: 0.2, scale: 1, autoAlpha: 1 });
-      });
-    });
-  } else {
-    console.error("GSAP library not loaded. Mouse trail effect requires GSAP.");
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    const cards = document.querySelectorAll("#heartfelt-design .service-card");
-
-    cards.forEach((card) => {
-      card.addEventListener("click", function () {
-        cards.forEach((c) => c.classList.remove("active"));
-        this.classList.add("active");
-      });
-    });
-  });
-
-  document.addEventListener("DOMContentLoaded", function () {
-    const serviceCards = document.querySelectorAll(".service-card");
-    const experienceCards = document.querySelectorAll(".experience .card");
-    const projectCards = document.querySelectorAll(".projects .card");
-    const allCards = [...serviceCards, ...experienceCards, ...projectCards];
-
-    allCards.forEach((card) => card.classList.add("card-animate"));
-
-    const observer = new window.IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("card-animate--visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.15,
-      }
-    );
-
-    allCards.forEach((card) => observer.observe(card));
-  });
+// Mobile menu
+function setMenu(open) {
+  navList.classList.toggle("open", open);
+  navToggle.setAttribute("aria-expanded", String(open));
+}
+navToggle.addEventListener("click", () => setMenu(!navList.classList.contains("open")));
+navList.addEventListener("click", (e) => {
+  if (e.target.closest("a")) setMenu(false);
 });
 
-// Terminal copy function
-function copyToClipboard(text) {
-  navigator.clipboard.writeText(text).then(function() {
-    // Show a brief success message
-    const btn = event.target.closest('.copy-btn');
-    const originalText = btn.innerHTML;
-    btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
-    btn.style.backgroundColor = '#28ca42';
-
-    setTimeout(() => {
-      btn.innerHTML = originalText;
-      btn.style.backgroundColor = '#8a4fff';
-    }, 2000);
-  }).catch(function(err) {
-    console.error('Failed to copy: ', err);
-    // Fallback for older browsers
-    const textArea = document.createElement('textarea');
-    textArea.value = text;
-    document.body.appendChild(textArea);
-    textArea.select();
-    try {
-      document.execCommand('copy');
-      const btn = event.target.closest('.copy-btn');
-      const originalText = btn.innerHTML;
-      btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
-      btn.style.backgroundColor = '#28ca42';
-
-      setTimeout(() => {
-        btn.innerHTML = originalText;
-        btn.style.backgroundColor = '#8a4fff';
-      }, 2000);
-    } catch (err) {
-      console.error('Fallback copy failed: ', err);
-    }
-    document.body.removeChild(textArea);
-  });
+// Theme
+function syncThemeIcon() {
+  const icon = themeToggle.querySelector("i");
+  icon.className = root.dataset.theme === "light" ? "fas fa-moon" : "fas fa-sun";
 }
+// Follow the system theme until the visitor picks one with the toggle.
+const themeColor = document.querySelector('meta[name="theme-color"]');
+function applyTheme(theme) {
+  root.dataset.theme = theme;
+  themeColor.content = theme === "light" ? "#f4efe4" : "#0f0e0c";
+  syncThemeIcon();
+}
+const systemLight = window.matchMedia("(prefers-color-scheme: light)");
+systemLight.addEventListener("change", (e) => {
+  if (!storage("theme")) applyTheme(e.matches ? "light" : "dark");
+});
+themeToggle.addEventListener("click", () => {
+  const next = root.dataset.theme === "light" ? "dark" : "light";
+  storage("theme", next);
+  applyTheme(next);
+});
+applyTheme(root.dataset.theme);
+
+// Active nav link
+const navLinks = [...navList.querySelectorAll("a")];
+const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href")));
+const sectionObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach((a) =>
+        a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + entry.target.id))
+      );
+    });
+  },
+  { rootMargin: "-45% 0px -50% 0px" }
+);
+sections.forEach((s) => s && sectionObserver.observe(s));
+
+// Reveal on scroll
+const revealObserver = new IntersectionObserver(
+  (entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        obs.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+);
+document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+// Vim motions
+function toggleHelp(force) {
+  vimHelp.hidden = force === undefined ? !vimHelp.hidden : !force;
+}
+document.querySelector(".vim-close").addEventListener("click", () => toggleHelp(false));
+
+const SCROLL_STEP = 0.7;
+const GG_TIMEOUT = 500;
+let lastG = 0;
+let colon = false;
+
+document.addEventListener("keydown", (e) => {
+  const t = e.target;
+  if (t.isContentEditable || /^(input|textarea|select)$/i.test(t.tagName)) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+  if (e.key === ":") {
+    colon = true;
+    e.preventDefault();
+    return;
+  }
+  if (colon) {
+    colon = false;
+    if (e.key === "q") {
+      e.preventDefault();
+      if (confirm("Do you want to exit this website?")) window.location.href = "about:blank";
+      return;
+    }
+  }
+
+  switch (e.key) {
+    case "j":
+      window.scrollBy({ top: window.innerHeight * SCROLL_STEP });
+      break;
+    case "k":
+      window.scrollBy({ top: -window.innerHeight * SCROLL_STEP });
+      break;
+    case "g": {
+      const now = Date.now();
+      if (now - lastG < GG_TIMEOUT) {
+        window.scrollTo({ top: 0 });
+        lastG = 0;
+      } else {
+        lastG = now;
+      }
+      break;
+    }
+    case "G":
+      window.scrollTo({ top: document.body.scrollHeight });
+      break;
+    case "?":
+      toggleHelp();
+      break;
+    case "Escape":
+      toggleHelp(false);
+      return;
+    default:
+      return;
+  }
+  e.preventDefault();
+});
+
+window.addEventListener("blur", () => {
+  lastG = 0;
+  colon = false;
+});

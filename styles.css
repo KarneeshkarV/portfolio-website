@@ -1,3 +1,36 @@
+/* Self-hosted Google Fonts, latin subset (SIL OFL 1.1). */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("fonts/inter-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("fonts/jetbrains-mono-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url("fonts/newsreader-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url("fonts/newsreader-italic-latin.woff2") format("woff2");
+}
+
 /* Tokens. Change --accent to re-theme. Values are "R G B" for alpha use. */
 :root {
   --bg: 15 14 12;
@@ -223,6 +256,31 @@ strong {
 
 .nav-toggle {
   display: none;
+}
+
+.icon {
+  display: inline-block;
+  height: 1em;
+  fill: currentColor;
+}
+
+.icon-bars,
+.icon-sun {
+  width: 1em;
+}
+
+.icon-moon,
+.icon-xmark {
+  width: 0.75em;
+}
+
+.icon-moon,
+:root[data-theme="light"] .icon-sun {
+  display: none;
+}
+
+:root[data-theme="light"] .icon-moon {
+  display: inline-block;
 }
 
 /* Hero */

@@ -1,2 +1,8 @@
 Karneehkar_Resume_Horizontal (1).pdf
 .aider*
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz

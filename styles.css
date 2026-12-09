@@ -316,65 +316,6 @@ strong {
     linear-gradient(to bottom, rgb(var(--bg) / 0.85) 0%, rgb(var(--bg) / 0) 18%);
 }
 
-.sim-bar {
-  position: absolute;
-  right: max(var(--gutter), calc((100% - var(--wrap)) / 2));
-  bottom: 28px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.sim-name {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgb(var(--ink-faint));
-}
-
-.sim-picker {
-  display: flex;
-}
-
-.sim-picker button {
-  position: relative;
-  min-width: 30px;
-  padding: 10px 4px;
-  border: 0;
-  background: none;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: rgb(var(--ink-faint));
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-
-.sim-picker button::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 4px;
-  width: 14px;
-  height: 1px;
-  background: rgb(var(--accent));
-  transform: translateX(-50%) scaleX(0);
-  transition: transform 0.25s ease;
-}
-
-.sim-picker button:hover {
-  color: rgb(var(--ink));
-}
-
-.sim-picker button[aria-pressed="true"] {
-  color: rgb(var(--accent));
-}
-
-.sim-picker button[aria-pressed="true"]::after {
-  transform: translateX(-50%) scaleX(1);
-}
-
 .kicker,
 .eyebrow,
 .meta,
@@ -948,20 +889,6 @@ kbd {
   .hero {
     padding-top: 160px;
     padding-bottom: 112px;
-  }
-
-  .sim-name {
-    display: none;
-  }
-
-  .sim-bar {
-    left: var(--gutter);
-    right: auto;
-    bottom: 20px;
-  }
-
-  .sim-picker button {
-    min-width: 26px;
   }
 
   .stats {

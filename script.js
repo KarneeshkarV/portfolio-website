@@ -32,16 +32,11 @@ navList.addEventListener("click", (e) => {
 });
 
 // Theme
-function syncThemeIcon() {
-  const icon = themeToggle.querySelector("i");
-  icon.className = root.dataset.theme === "light" ? "fas fa-moon" : "fas fa-sun";
-}
 // Follow the system theme until the visitor picks one with the toggle.
 const themeColor = document.querySelector('meta[name="theme-color"]');
 function applyTheme(theme) {
   root.dataset.theme = theme;
   themeColor.content = theme === "light" ? "#f4efe4" : "#0f0e0c";
-  syncThemeIcon();
 }
 const systemLight = window.matchMedia("(prefers-color-scheme: light)");
 systemLight.addEventListener("change", (e) => {

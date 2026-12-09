@@ -1,0 +1,30 @@
+# Karneeshkar V
+
+> Karneeshkar V (Karneeshkar Velmurugan) is a quant researcher at PhillipCapital in Mumbai, India.
+> Before that, he was the first engineering hire and Tech Lead at 2Cents Capital in Bengaluru, where he architected the Valura AI investment app on iOS and Android and led 10+ engineers across mobile, AI and quant finance.
+> He holds a B.Tech in Electronics and Computer Engineering from VIT Chennai.
+
+## Profile
+
+- [Portfolio](https://www.karneeshkar.tech/): work history, selected projects, skills and contact details.
+- [Resume (PDF)](https://www.karneeshkar.tech/resume_main.pdf): full CV covering PhillipCapital, 2Cents Capital, Visteon (Jaguar Land Rover), Procter & Gamble and HAL.
+
+## Research
+
+- [Finfluencer prediction scoreboard](https://www.karneeshkar.tech/finfu/): five-year backtest of 2,090 forward stock calls from 16 Indian and US finance creators, scored on alpha against the Nifty 50 or SPY.
+- [Scoreboard methodology](https://www.karneeshkar.tech/finfu/methodology.html): transcript pipeline, call extraction and backtest method.
+- [ML systems investment signal](https://www.karneeshkar.tech/paper_analysis/): maps four AI infrastructure bottlenecks (power stability, interconnect, HBM pressure, checkpoint storage) to public stocks.
+
+## Selected work
+
+- Valura AI: AI investment platform with a 4.8-star App Store rating; LLM pipelines served on vLLM and Triton Inference Server.
+- Level2: gym management app on iOS and Android with on-device facial biometrics.
+- LLaMA 3.1 code reasoning: LLaMA-3.1 8B fine-tuned with GRPO; +15% pass@1 on custom coding benchmarks.
+
+## Contact and profiles
+
+- Email: karneeshkar68@gmail.com
+- [LinkedIn](https://www.linkedin.com/in/karneeshkar-velmurugan/)
+- [GitHub](https://github.com/KarneeshkarV)
+- [X](https://x.com/crackedkar)
+- [Hugging Face](https://huggingface.co/PoppingFace468)

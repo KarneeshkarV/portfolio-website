@@ -36,12 +36,23 @@ function syncThemeIcon() {
   const icon = themeToggle.querySelector("i");
   icon.className = root.dataset.theme === "light" ? "fas fa-moon" : "fas fa-sun";
 }
-themeToggle.addEventListener("click", () => {
-  root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
-  storage("theme", root.dataset.theme);
+// Follow the system theme until the visitor picks one with the toggle.
+const themeColor = document.querySelector('meta[name="theme-color"]');
+function applyTheme(theme) {
+  root.dataset.theme = theme;
+  themeColor.content = theme === "light" ? "#f4efe4" : "#0f0e0c";
   syncThemeIcon();
+}
+const systemLight = window.matchMedia("(prefers-color-scheme: light)");
+systemLight.addEventListener("change", (e) => {
+  if (!storage("theme")) applyTheme(e.matches ? "light" : "dark");
 });
-syncThemeIcon();
+themeToggle.addEventListener("click", () => {
+  const next = root.dataset.theme === "light" ? "dark" : "light";
+  storage("theme", next);
+  applyTheme(next);
+});
+applyTheme(root.dataset.theme);
 
 // Active nav link
 const navLinks = [...navList.querySelectorAll("a")];
